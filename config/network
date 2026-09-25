@@ -1,0 +1,113 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix '<ULA_PREFIX>/48'
+	option packet_steering '2'
+	option dhcp_default_duid '<DHCP_DEFAULT_DUID>'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'lan1'
+	list ports 'lan2'
+	list ports 'lan3'
+	list ports 'lan4'
+	list ports 'lan5'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '192.168.2.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'WAN'
+	option proto 'dhcp'
+	option device 'br-WAN'
+	option peerdns '0'
+	option metric '1'
+
+config device
+	option name 'eth1'
+	option macaddr '<WAN_INTERFACE_MAC>'
+
+config interface 'lan_iot'
+	option proto 'static'
+	option device 'phy0-ap1'
+	option ipaddr '192.168.3.1'
+	option netmask '255.255.255.0'
+	option broadcast '192.168.3.255'
+	option defaultroute '0'
+
+config interface 'guest'
+	option proto 'static'
+	option ipaddr '192.168.4.254'
+	option netmask '255.255.255.0'
+	option auto '0'
+	option device 'br-guest'
+
+config device
+	option name 'br-guest'
+	option type 'bridge'
+	list ports 'phy0-ap2'
+	list ports 'phy1-ap1'
+	option macaddr '<GUEST_BRIDGE_MAC>'
+
+config device
+	option name 'br-WAN'
+	option type 'bridge'
+	list ports 'eth1'
+	option ipv6 '1'
+
+config interface 'starlink'
+	option proto 'dhcp'
+	option metric '10'
+	option auto '0'
+	option multipath 'off'
+
+config interface 'tailscale'
+	option proto 'none'
+	option device 'tailscale0'
+
+# WireGuard road-warrior VPN server (see docs/failover-mwan3.md is unrelated;
+# this VPN is used for remote admin access, not for WAN failover)
+config interface 'wg0'
+	option proto 'wireguard'
+	option private_key '<WIREGUARD_SERVER_PRIVATE_KEY>'
+	option listen_port '<WIREGUARD_LISTEN_PORT>'
+	list addresses '10.148.87.1/24'
+	option multipath 'off'
+	option mtu '1380'
+
+config wireguard_wg0
+	option public_key '<WIREGUARD_CLIENT_PUBLIC_KEY_1>'
+	option allowed_ips '10.148.87.2/32'
+	option description '<CLIENT_DEVICE_1>'
+
+config wireguard_wg0
+	option public_key '<WIREGUARD_CLIENT_PUBLIC_KEY_2>'
+	option allowed_ips '10.148.87.3/32'
+	option description '<CLIENT_DEVICE_2>'
+
+config interface 'WAN6'
+	option proto 'dhcpv6'
+	option device 'br-WAN'
+	option reqaddress 'force'
+	option reqprefix 'auto'
+	option norelease '1'
+	option multipath 'off'
+	option auto '0'
+
+config interface 'docker'
+	option device 'docker0'
+	option proto 'none'
+	option auto '0'
+
+config device
+	option type 'bridge'
+	option name 'docker0'

@@ -1,0 +1,187 @@
+
+config dnsmasq
+	option domainneeded '1'
+	option localise_queries '1'
+	option rebind_protection '1'
+	option rebind_localhost '1'
+	option local '/lan/'
+	option domain 'lan'
+	option expandhosts '1'
+	option cachesize '1000'
+	option authoritative '1'
+	option readethers '1'
+	option leasefile '/tmp/dhcp.leases'
+	option localservice '0'
+	option ednspacket_max '1232'
+	option confdir '/tmp/dnsmasq.d'
+	option noresolv '1'
+	list server '127.0.0.1#5354'
+	option addsubnet '32,128'
+	list addnhosts '/etc/dnsmasq.d'
+	# DNS-rebind-protection allowlist for split-DNS domains reachable only
+	# over a corporate VPN client (otherwise dnsmasq would reject their
+	# private-range answers as a rebind attack).
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_1>'
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_2>'
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_3>'
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_4>'
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_5>'
+	list rebind_domain '<CORPORATE_VPN_DOMAIN_6>'
+	option nonwildcard '0'
+
+config dhcp 'lan'
+	option interface 'lan'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv4 'server'
+
+config odhcpd 'odhcpd'
+	option leasefile '/tmp/odhcpd.leases'
+	option leasetrigger '/usr/sbin/odhcpd-update'
+	option loglevel '4'
+	option piodir '/tmp/odhcpd-piodir'
+	option hostsdir '/tmp/hosts'
+
+config dhcp 'WAN'
+	option interface 'WAN'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option ignore '1'
+
+config dhcp 'lan_iot'
+	option interface 'lan_iot'
+	option start '100'
+	option limit '150'
+	option leasetime '24h'
+
+config dhcp 'guest'
+	option interface 'guest'
+	option start '100'
+	option limit '150'
+	option leasetime '1h'
+
+config dhcp 'iot'
+	option interface 'lan_iot'
+	option start '100'
+	option limit '150'
+	option leasetime '24h'
+
+config dhcp 'guest_net'
+	option interface 'guest'
+	option start '100'
+	option limit '150'
+	option leasetime '1h'
+
+# Static DHCP reservations — device names generalized to type/role,
+# MAC addresses redacted (they are globally-unique hardware identifiers).
+config host
+	option name 'zigbee-bluetooth-gateway'
+	option ip '192.168.2.202'
+	list mac '<MAC_ADDR_1>'
+
+config host
+	option name 'robot-vacuum'
+	option ip '192.168.3.204'
+	list mac '<MAC_ADDR_2>'
+
+config host
+	option name 'home-assistant-host'
+	list mac '<MAC_ADDR_3>'
+	option ip '192.168.2.248'
+	option leasetime 'infinite'
+
+config host
+	option name 'personal-smartphone-1'
+	option ip '192.168.2.105'
+	list mac '<MAC_ADDR_4>'
+
+config host
+	option name 'workstation-1'
+	option ip '192.168.2.205'
+	list mac '<MAC_ADDR_5>'
+
+config host
+	option name 'smart-tv-1'
+	option ip '192.168.2.101'
+	list mac '<MAC_ADDR_6>'
+
+config host
+	option name 'smartwatch-1'
+	option ip '192.168.2.184'
+	list mac '<MAC_ADDR_7>'
+
+config dhcp 'starlink'
+	option interface 'starlink'
+
+config host
+	option name 'kitchen-socket'
+	option ip '192.168.3.171'
+	list mac '<MAC_ADDR_8>'
+
+config host
+	option name 'led-strip-1'
+	option ip '192.168.3.246'
+	list mac '<MAC_ADDR_9>'
+
+config host
+	option name 'monitor-plug'
+	option ip '192.168.3.222'
+	list mac '<MAC_ADDR_10>'
+
+config host
+	option name 'electricity-indicator'
+	option ip '192.168.3.149'
+	list mac '<MAC_ADDR_11>'
+
+config host
+	option name 'washing-machine'
+	option ip '192.168.3.142'
+	list mac '<MAC_ADDR_12>'
+
+config host
+	option name 'smart-bulb'
+	option ip '192.168.3.141'
+	list mac '<MAC_ADDR_13>'
+
+config host
+	option ip '192.168.3.113'
+	list mac '<MAC_ADDR_14>'
+	option name 'multi-mode-gateway'
+
+config host
+	option name 'reterminal-sensor'
+	option ip '192.168.3.165'
+	list mac '<MAC_ADDR_15>'
+	option leasetime 'infinite'
+
+config host
+	option name 'ups-battery-sensor-1'
+	option ip '192.168.3.211'
+	list mac '<MAC_ADDR_16>'
+	option leasetime 'infinite'
+
+config host
+	option name 'smartwatch-2'
+	option ip '192.168.2.240'
+	list mac '<MAC_ADDR_17>'
+
+config host
+	option name 'ecoflow-power-station'
+	option ip '192.168.2.206'
+	list mac '<MAC_ADDR_18>'
+
+config host
+	option name 'personal-smartphone-2'
+	option ip '192.168.2.117'
+	list mac '<MAC_ADDR_19>'
+
+config host
+	option name 'smart-power-strip'
+	option ip '192.168.2.193'
+	list mac '<MAC_ADDR_20>'
+
+config dhcp 'WAN6'
+	option interface 'WAN6'
+	option ignore '1'

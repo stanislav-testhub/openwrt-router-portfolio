@@ -1,0 +1,55 @@
+# Custom Commands (luci-app-commands)
+#
+# These sections live inside /etc/config/luci alongside LuCI's own core
+# settings (theme, session, ubus paths — omitted here as irrelevant noise).
+# They define one-click shell actions exposed in the LuCI web UI under
+# System > Custom Commands, backing the scripts in ../scripts/.
+
+config command
+	option name 'Restore apk script'
+	option command '/usr/bin/restore_apk.sh'
+
+config command
+	option name 'Update all available apk'
+	option command '/usr/bin/update_apk.sh'
+
+config command
+	option name 'Backup installed apk list'
+	option command '/usr/bin/backup_apk.sh'
+
+config command
+	option name 'Remove duplicated .apk config files'
+	option command 'find /etc -name '\''*.apk-new'\'' -type f -delete 2>/dev/null || true'
+
+config command
+	option name 'Initialize baseline after first boot'
+	option command '/usr/bin/router-monitor.sh baseline'
+
+config command
+	option name 'Speedtest'
+	option command '/usr/bin/collectd_speedtest.sh'
+
+config command
+	option name 'Router backup to ssd'
+	option command '/usr/bin/router_backup_to_ssd.sh'
+
+config command
+	option name 'Review and select action when .apk-new config files'
+	option command '/usr/bin/review_apk_new.sh'
+
+config command
+	option name 'Hotplugs with content'
+	option command 'for f in $(find /etc/hotplug.d/ -type f | sort); do echo "=== $f ==="; cat $f; echo; done'
+
+config command
+	option name 'Add WG client'
+	option command 'add-wg-client.sh <client-name>'
+
+# NOTE: as originally deployed this read 'Remove-wg-client.sh' (capital
+# R/W) against a script actually named 'remove-wg-client.sh' — a
+# case-mismatch that silently failed with "command not found" on this
+# case-sensitive filesystem. Caught during the audit that produced this
+# repo (see docs/qa-testing.md) and corrected below.
+config command
+	option name 'Remove WG client'
+	option command 'remove-wg-client.sh <client-name>'

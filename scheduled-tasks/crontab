@@ -1,0 +1,41 @@
+# Update all available packages: Monday at 4:30am
+30 4 * * 1 /usr/bin/update_apk.sh
+
+# Backup installed packages list: Monday at 4:45am
+45 4 * * 1 /usr/bin/backup_apk.sh
+
+# Make backup archive and rotate: Every day at 3am
+0 3 * * * /usr/bin/router_backup_to_ssd.sh
+
+# Reboot: Monday at 5:00am
+0 5 * * 1 /sbin/reboot
+
+# Clear opkg cache: First of each month at 5:30am
+30 5 1 * * /usr/bin/clear_apk_cache.sh
+
+# Logrotate: Daily at 6:00am
+0 6 * * * [ -x /usr/sbin/logrotate ] && logrotate /etc/logrotate.conf
+
+# Health check every 5 minutes from 01:00 to 07:55
+*/5 1-7 * * * /usr/bin/auto-recovery.sh check
+
+#------MONITOR------
+# Main monitoring every 5 minutes
+*/5 * * * * /usr/bin/router-monitor.sh monitor >/dev/null 2>&1
+
+# Security check every 15 minutes
+*/15 * * * * /usr/bin/router-monitor.sh critical >/dev/null 2>&1
+
+# Daily report at 8:00
+#0 8 * * * /usr/bin/router-monitor.sh daily >/dev/null 2>&1
+
+# Guest network check every minute
+* * * * * /usr/bin/router-monitor.sh guest >/dev/null 2>&1
+
+# Weekly detailed report on Sunday at 9:00
+0 9 * * 0 /usr/bin/router-monitor.sh weekly >/dev/null 2>&1
+
+# Log rotation to prevent log files from growing too large
+0 0 * * 0 [ -f /var/log/router-monitor.log ] && tail -1000 /var/log/router-monitor.log > /tmp/monitor.tmp && mv /tmp/monitor.tmp /var/log/router-monitor.log
+#----------collectd-----------
+#0 */2 * * * /usr/bin/collectd_speedtest.sh

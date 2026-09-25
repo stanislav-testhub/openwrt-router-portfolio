@@ -1,0 +1,66 @@
+config globals 'globals'
+	option alt_config_file "/etc/collectd.conf"
+#	option BaseDir '/var/run/collectd'
+#	option Include '/tmp/collectd.d'
+#	option PIDFile '/var/run/collectd.pid'
+#	option PluginDir '/usr/lib/collectd'
+#	option TypesDB '/usr/share/collectd/types.db'
+#	option Interval '30'
+#	option ReadThreads '2'
+#	option WriteThreads '2'
+#	option WriteQueueLimitLow '0'
+#	option WriteQueueLimitHigh '0'
+#	option CollectInternalStats '0'
+
+# This is the package's stock template — every plugin block below ships
+# commented out by default. On this router, the actual per-plugin
+# configuration is (meant to be) generated from a separate UCI config,
+# luci-statistics.legacy in this same directory, by the luci-app-statistics
+# package — see docs/collectd-observability-bridge.md for the current
+# status of that pipeline (short version: the generator package is
+# currently missing, so this file's defaults are literally all that's
+# active — collectd runs but collects nothing right now).
+#
+# Trimmed to the plugins relevant to this doc; the full stock template also
+# ships commented stubs for apcups, conntrack, csv, curl, df, disk, dns,
+# email, iptables, irq, iwinfo, load, netlink, nut, olsrd, openvpn, ping,
+# processes, rrdtool, sensors, swap, tcpconns, thermal, ubi, unixsock,
+# uptime, and vmem.
+
+#config plugin 'cpu'
+#	option enable '0'
+
+#config plugin 'memory'
+#	option enable '0'
+
+#config plugin 'interface'
+#	option enable '1'
+#	list Interface 'br-lan'
+#	option IgnoreSelected '0'
+
+#config plugin 'network'
+#	option enable '1'
+#	option TimeToLive '128'
+#	option Forward '1'
+#	option CacheFlush '86400'
+
+#config network_server
+#	option host '1.1.1.1'
+#	option port '25826'
+
+#config plugin 'mqtt'
+#	option enable '1'
+
+#config mqtt_block
+#	option name 'foo'
+#	option blocktype 'Subscribe'
+#	option Host 'localhost'
+#	option Topic 'collectd/#'
+
+#config plugin 'exec'
+#	option enable '0'
+
+#config exec_input
+#	option cmdline '/usr/bin/stat-dhcpusers'
+#	option cmduser 'nobody'
+#	option cmdgroup 'nogroup'
