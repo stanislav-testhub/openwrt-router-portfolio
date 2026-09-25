@@ -1,0 +1,13 @@
+# These scripts target BusyBox ash (OpenWrt's /bin/sh), not strict POSIX sh.
+# shellcheck -s sh checks against strict POSIX, which produces two categories
+# of false positives for ash specifically — both disabled here, deliberately,
+# not blanket-silenced:
+#
+# SC3043 — 'local' is not POSIX, but ash has supported it as a builtin for
+#          well over a decade; every script here relies on it for correct
+#          variable scoping and it is safe to use.
+# SC1090 — sourcing a non-constant path (". "$STATS_FILE"" etc.); the path
+#          is always a script-local temp file, not user input, so shellcheck
+#          flagging it as unauditable is a non-issue here.
+disable=SC3043
+disable=SC1090

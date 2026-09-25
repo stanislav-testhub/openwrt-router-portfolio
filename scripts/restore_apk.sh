@@ -32,7 +32,7 @@ apk update 2>&1 | logger -t "$LOG_TAG" || {
     exit 2
 }
 
-> "$RESTORE_LIST"
+: > "$RESTORE_LIST"
 case "$RESTORE_MODE" in
     user) grep " USER$" "$BACKUP_FILE" | awk '{print $1}' >> "$RESTORE_LIST" ;;
     base) grep " BASE$" "$BACKUP_FILE" | awk '{print $1}' >> "$RESTORE_LIST" ;;
@@ -52,7 +52,7 @@ echo "  Mode  : $RESTORE_MODE"
 echo ""
 
 # Filter out already installed packages
-> "$RESTORE_LIST.filtered"
+: > "$RESTORE_LIST.filtered"
 while read -r pkg; do
     [ -z "$pkg" ] && continue
     if apk info -e "$pkg" >/dev/null 2>&1; then

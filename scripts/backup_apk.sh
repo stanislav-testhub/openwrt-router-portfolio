@@ -17,7 +17,7 @@ logger -t "$LOG_TAG" -p daemon.info "Package backup started."
 WORLD=$(cat /etc/apk/world 2>/dev/null)
 
 # apk list --installed --manifest gives: "name version" per line — single fast call
-> "$TEMP_FILE"
+: > "$TEMP_FILE"
 apk list --installed --manifest 2>/dev/null | \
 while read -r pkg_name pkg_version _rest; do
     [ -z "$pkg_name" ] && continue

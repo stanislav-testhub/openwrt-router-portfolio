@@ -184,8 +184,9 @@ restore_packages_safe() {
     local failed_list="/tmp/failed_pkgs.$$"
     local apk_err="/tmp/apk_err.$$"
 
-    # Guaranteed cleanup on function exit (any path)
-    trap 'rm -f "$restore_list" "$failed_list" "$apk_err"' RETURN
+    # NOTE: `trap ... RETURN` is a bash-ism BusyBox ash silently ignores, so it
+    # is not used here — every explicit `return` below cleans up these temp
+    # files itself instead.
 
     # Parse format from backup_apk.sh: "<name> <version> USER|BASE"
     grep " USER$" "$BACKUP_PKG_FILE" | awk '{print $1}' > "$restore_list"
@@ -196,6 +197,7 @@ restore_packages_safe() {
 
     if [ "$total_packages" -eq 0 ]; then
         log_message "WARN" "No USER packages in backup — nothing to restore"
+        rm -f "$restore_list" "$failed_list" "$apk_err"
         return 0
     fi
 
@@ -259,6 +261,7 @@ restore_packages_safe() {
         send_telegram "⚠️ Package restore had failures: ${failed_names}"
     fi
 
+    rm -f "$restore_list" "$failed_list" "$apk_err"
     return "$failed_count"
 }
 
