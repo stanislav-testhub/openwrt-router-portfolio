@@ -10,6 +10,7 @@ The premise of this repo is that a config file that "looks correct" and a system
 | VLAN isolation | **Negative testing** — attempt traffic that the policy says should fail | `ping`/`nc` from a device on each VLAN toward each other VLAN |
 | Firewall exceptions | **Positive testing** — confirm the narrow, intended exceptions still work | Home Assistant → Zigbee/Tuya device control, verified functionally |
 | Monitoring pipeline | **Synthetic events + delivery confirmation** | `router-monitor.sh test`, `router-monitor.sh baseline`, manual threshold trips |
+| Home server availability (added after the September export) | **Outside-in probes** from a separate machine | The router checks the server and Home Assistant every 2 minutes, alerts through Telegram after 2 consecutive misses, and sends one alert, not many, when the whole server is down |
 | Self-healing | **Fault injection on a non-critical service**, then observe the recovery ladder | `auto-recovery.sh force`, `auto-recovery.sh health`, log/Telegram trace |
 | Config integrity | **Intentional drift**, confirm detection | Edit a UCI file, wait one `*/5` monitor cycle, confirm `CFG: config-files` fires |
 | Concurrency safety | **Overlap two cron-triggered runs** | Manually invoke a script while its own cron-scheduled instance is running, confirm `flock` skip |

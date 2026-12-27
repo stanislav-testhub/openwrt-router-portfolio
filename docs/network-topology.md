@@ -44,7 +44,7 @@
 
 | Network | CIDR | Zone | Trust | Notes |
 |---|---|---|---|---|
-| LAN | `192.168.2.0/24` | `lan` | Trusted | Personal devices, workstation, Home Assistant host |
+| LAN | `192.168.2.0/24` | `lan` | Trusted | Personal devices, workstation, home server (runs Home Assistant and other services) |
 | IoT | `192.168.3.0/24` | `iot` | Isolated | Smart plugs, sensors, Zigbee/Tuya devices, hidden SSID |
 | Guest | `192.168.4.0/24` | `guest` | Isolated | Wi-Fi disabled by default, enabled on demand |
 | WireGuard | `10.148.87.0/24` | `vpn_t` | Trusted | Remote admin access from personal devices |

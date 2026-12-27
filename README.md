@@ -4,7 +4,9 @@
 
 > **A production OpenWrt deployment, documented and validated the way a QA/network engineer would ship it:** segmented VLANs, dual-WAN failover to Starlink, self-healing automation with Telegram observability, and a documented test plan that includes physically pulling the WAN cable to prove the failover actually works.
 
-This repository is a sanitized, real-world export of a home-lab router running **OpenWrt 25.12 on MediaTek Filogic (aarch64) hardware**. It is published as a technical portfolio piece — every config file, cron job, and shell script below is genuinely deployed and running 24/7, not a lab demo written for the occasion.
+This repository is a sanitized, real-world export of a home-lab router running **OpenWrt 25.12 on MediaTek Filogic (aarch64) hardware**. It is published as a technical portfolio piece — every config file, cron job, and shell script below was exported from the deployed router, not written as a lab demo.
+
+> **Snapshot date: September 2026.** The live router has moved on since (more scheduled checks, a larger monitoring script, health probes for the home server). The files here are the September state.
 
 **All secrets, credentials, MAC addresses, personal identifiers and third-party corporate domains have been stripped and replaced with `<PLACEHOLDER>` tokens.** See [Anonymization Notice](#anonymization-notice) at the bottom.
 
