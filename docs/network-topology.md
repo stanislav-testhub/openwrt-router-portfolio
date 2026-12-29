@@ -8,37 +8,7 @@
 
 ## Topology diagram
 
-```
-                              ┌────────────────────────┐
-                              │   Primary WAN (ISP)     │
-                              │   dhcp on br-WAN/eth1    │
-                              └────────────┬─────────────┘
-                                           │  metric 1 (preferred)
-                              ┌────────────┴─────────────┐
-                              │        mwan3 policy       │
-                              │      WAN_then_SL           │◄── Starlink STA uplink
-                              │  (see failover-mwan3.md)   │    (radio1, wifinet7)
-                              └────────────┬─────────────┘        metric 10 (standby)
-                                           │
-                    ┌──────────────────────┼──────────────────────┐
-                    │              OpenWrt Router (fw4/nftables)    │
-                    │              192.168.2.1 · GL-MT6000 (Filogic) │
-                    └───┬─────────┬─────────┬─────────┬─────────┬──┘
-                        │         │         │         │         │
-                 ┌──────┴───┐ ┌───┴────┐ ┌──┴─────┐ ┌─┴──────┐ ┌┴─────────┐
-                 │   LAN     │ │  IoT   │ │ Guest  │ │ WireGuard│ │ Tailscale│
-                 │ zone:lan  │ │zone:iot│ │zone:guest│ │ zone:vpn_t│ │zone:tailscale│
-                 │192.168.2.0/24│192.168.3.0/24│192.168.4.0/24│10.148.87.0/24│mesh (CGNAT)│
-                 │ br-lan    │ │lan_iot │ │br-guest│ │  wg0    │ │tailscale0│
-                 │ (trusted) │ │(isolated)│(isolated)│(trusted)│ │(trusted) │
-                 └───────────┘ └────────┘ └────────┘ └─────────┘ └──────────┘
-                        │
-                 ┌──────┴────────────────────────────┐
-                 │  Docker bridge — zone:docker         │
-                 │  docker0 (container workloads,        │
-                 │  e.g. AdGuard Home @ 192.168.2.1:3001) │
-                 └────────────────────────────────────────┘
-```
+![Network topology: primary ISP over Ethernet and Starlink over Wi-Fi feed the OpenWrt router, which serves separate LAN, IoT, Guest and VPN networks; Home Assistant on the home server controls the isolated IoT devices](images/network-topology.png)
 
 ## Address plan
 
