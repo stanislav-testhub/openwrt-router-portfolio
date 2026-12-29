@@ -6,6 +6,8 @@
 
 This repository is a sanitized, real-world export of a home-lab router running **OpenWrt 25.12 on MediaTek Filogic (aarch64) hardware**. It is published as a technical portfolio piece — every config file, cron job, and shell script below was exported from the deployed router, not written as a lab demo.
 
+[![Network topology: primary ISP and a Starlink backup feed the OpenWrt router, which serves separate LAN, IoT, Guest and VPN networks](docs/images/network-topology.png)](docs/network-topology.md)
+
 > **Snapshot date: September 2026.** The live router has moved on since (more scheduled checks, a larger monitoring script, health probes for the home server). The files here are the September state.
 
 **All secrets, credentials, MAC addresses, personal identifiers and third-party corporate domains have been stripped and replaced with `<PLACEHOLDER>` tokens.** See [Anonymization Notice](#anonymization-notice) at the bottom.
